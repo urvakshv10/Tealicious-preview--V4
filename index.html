@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+  <meta name="theme-color" content="#F9F8F3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description"
+    content="Tealicious weekend menu of slow-simmered chai, Irani café classics, and freshly toasted bakes delivered to your doorstep.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tealicious · This Week's Menu">
+  <meta property="og:description"
+    content="Slow-simmered chai, Irani café classics, and freshly toasted Bombay bakes delivered to your doorstep.">
+  <meta property="og:image" content="./assets/logo_v3.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Tealicious: This Week’s Menu (v3)</title>
+
+  <link rel="icon" type="image/png" href="./assets/logo_v3.png">
+  <link rel="apple-touch-icon" href="./assets/logo_v3.png">
+
+  <link rel="preload" as="image" href="./assets/logo_v3.png">
+  <link rel="preload" as="image" href="./assets/page_botanical_bg.jpg">
+  <link rel="preload" as="image" href="./assets/splash_doors_watercolor.jpg">
+
+  <!-- Typography: Bombay Heritage Palette (Playfair Display + Plus Jakarta Sans + JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@700&text=%26&display=swap">
+
+  <script src="./assets/gsap/gsap.min.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+
+  </head>
+
+<body>
+  <!-- Unified Architectural Sunlit White Canvas -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Fixed Top Header -->
+  <header class="top-fixed-header">
+    <button type="button" class="header-brand-wrap" onclick="handleBrandHeaderClick()" aria-label="Scroll to top">
+      <img src="./assets/logo_v3.png" alt="Tealicious logo" class="header-brand-logo" width="46" height="46" />
+    </button>
+
+    <div class="header-right-actions">
+      <div class="status-banner" aria-live="polite">
+        <div class="status-dot"></div>
+        <div class="status-text">Accepting Orders</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scene 1: Cinematic Watercolor Botanical Double-Door Splash -->
+  <div id="splash-screen" class="splash-intro-pending">
+    <div class="gate-doors-stage" aria-hidden="true">
+      <div class="gate-door gate-door-left" id="gate-door-left">
+        <div class="gate-door-art"></div>
+        <canvas class="gate-door-speckles" id="splash-speckles-left"></canvas>
+      </div>
+      <div class="gate-door gate-door-right" id="gate-door-right">
+        <div class="gate-door-art"></div>
+        <canvas class="gate-door-speckles" id="splash-speckles-right"></canvas>
+      </div>
+    </div>
+
+    <div class="gate-ui-layer" id="gate-ui-layer">
+      <div class="hero-brand-stage">
+        <button type="button" id="splash-logo-hit" class="hero-logo-wrap" onclick="enterMenuFromSplash()"
+          aria-label="Tealicious: Open this week's menu">
+          <img src="./assets/logo_v3.png" alt="Tealicious" id="splash-brand-emblem" class="hero-brand-emblem"
+            width="330" height="330" />
+        </button>
+
+        <div class="hero-cta-wrap" id="gate-cta-wrap">
+          <button type="button" id="splash-enter-btn" class="cta-minimal cta-v3" onclick="enterMenuFromSplash()">
+            <span class="v3-rule top" aria-hidden="true"></span>
+            <span class="v3-label">Step Inside &middot; View Menu</span>
+            <span class="v3-rule bottom" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Storefront Routes -->
+  <div id="app-main-container">
+
+    <!-- Scene 2: Weekly Menu Catalogue -->
+    <main id="page-menu" class="app-page">
+      <div class="max-w-xl mx-auto px-4">
+        <div id="menu-container"></div>
+      </div>
+    </main>
+
+    <!-- Scene 4: Basket Stack -->
+    <main id="page-cart" class="app-page cart-drawer" data-drawer="cart">
+      <div class="max-w-xl mx-auto px-4">
+        <div id="cart-container" class="cart-islands-wrapper">
+          <div id="cart-items-render"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scene 6A: About Us Editorial Feature (Seamless White, Collapsible Chapters with 01 Always Open) -->
+    <main id="page-about" class="app-page">
+      <div id="about-scroll-progress" class="about-scroll-progress" aria-hidden="true"></div>
+      <div class="max-w-xl mx-auto px-4">
+        <div class="about-open-stage">
+          <div class="about-mag-hero">
+            <div class="mag-masthead-meta">
+              <span>OUR STORY &middot; EST. AUGUST 2026</span>
+              <span>HOW WE STARTED</span>
+            </div>
+            <h2 class="mag-feature-headline">The Story Behind <em>Tealicious</em></h2>
+            <p class="mag-deck">Good weekend food from our kitchen to yours</p>
+            <div class="mag-hero-byline">By Farha &amp; Neville Bharucha</div>
+          </div>
+
+          <div class="about-magazine-stream">
+            <!-- Section 1: Always Open, Slides from Left -->
+            <article class="mag-card mag-reveal mag-dir-left open" data-always-open="true">
+              <button type="button" class="mag-chapter-trigger" aria-expanded="true" onclick="toggleMagChapter(this)">
+                <div class="mag-chapter-top">
+                  <div class="mag-chapter-meta">
+                    <span class="mag-chapter-num">01</span>
+                    <span class="mag-eyebrow">The start</span>
+                  </div>
+                  <span class="mag-pinned-tag">Lead Story</span>
+                </div>
+                <h3 class="mag-heading">From Our Kitchen to Your Home, With a Big Dream</h3>
+              </button>
+              <div class="mag-card-panel">
+                <div class="mag-card-panel-inner">
+                  <div class="mag-body mag-dropcap">
+                    <p>Some dreams start in a boardroom. Ours is rooted in a simple wish: to serve people good food,
+                      made with heart.</p>
+                    <p><span class="story-brand-accent">Tealicious</span> was born in August 2026 to bring good food and
+                      refreshing drinks to your doorstep, and a little extra joy to your weekend.</p>
+                    <p>We saw people around us taking the leap into ventures of their own, and felt ready to take ours.
+                      We also saw neighbours, especially senior citizens and families, who would love a delicious meal
+                      without having to step out.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Section 2: Collapsible, Slides from Right -->
+            <article class="mag-card mag-reveal mag-dir-right">
+              <button type="button" class="mag-chapter-trigger" aria-expanded="false" onclick="toggleMagChapter(this)">
+                <div class="mag-chapter-top">
+                  <div class="mag-chapter-meta">
+                    <span class="mag-chapter-num">02</span>
+                    <span class="mag-eyebrow">Farha &amp; Neville</span>
+                  </div>
+                  <svg class="mag-chapter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+                <h3 class="mag-heading">Two of us, one shared table</h3>
+                <p class="mag-trigger-teaser">Farha creates the flavours; Neville shapes the experience.</p>
+              </button>
+              <div class="mag-card-panel">
+                <div class="mag-card-panel-inner">
+                  <div class="mag-body">
+                    <p>We&rsquo;re Farha and Neville Bharucha. Farha is our chef, with a long-held dream of running her
+                      own restaurant. Her creativity and love of food are the heart of our kitchen.</p>
+                    <p>Neville is all about people. He builds relationships, keeps things running and listens to what
+                      customers need.</p>
+                    <div class="mag-pullquote">
+                      Farha creates the flavours, Neville shapes the experience, and together we make Tealicious.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Section 3: Collapsible, Slides from Left -->
+            <article class="mag-card mag-reveal mag-dir-left">
+              <button type="button" class="mag-chapter-trigger" aria-expanded="false" onclick="toggleMagChapter(this)">
+                <div class="mag-chapter-top">
+                  <div class="mag-chapter-meta">
+                    <span class="mag-chapter-num">03</span>
+                    <span class="mag-eyebrow">Looking back</span>
+                  </div>
+                  <svg class="mag-chapter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+                <h3 class="mag-heading">The dream that came back</h3>
+                <p class="mag-trigger-teaser">We&rsquo;ve been here before &mdash; and we&rsquo;re back, clearer about
+                  where we want to go.</p>
+              </button>
+              <div class="mag-card-panel">
+                <div class="mag-card-panel-inner">
+                  <div class="mag-body">
+                    <p>We&rsquo;ve been here before, with a venture called <span class="story-brand-accent">Magic
+                        Meals</span>. Work commitments meant we had to stop, but the dream stayed warm. With Tealicious,
+                      we&rsquo;re back, clearer about where we want to go.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Section 4: Collapsible, Slides from Right -->
+            <article class="mag-card mag-reveal mag-dir-right">
+              <button type="button" class="mag-chapter-trigger" aria-expanded="false" onclick="toggleMagChapter(this)">
+                <div class="mag-chapter-top">
+                  <div class="mag-chapter-meta">
+                    <span class="mag-chapter-num">04</span>
+                    <span class="mag-eyebrow">Our regulars</span>
+                  </div>
+                  <svg class="mag-chapter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+                <h3 class="mag-heading">Saturdays with our community</h3>
+                <p class="mag-trigger-teaser">Iced teas, Bun Maska, Parsi favourites and new creations.</p>
+              </button>
+              <div class="mag-card-panel">
+                <div class="mag-card-panel-inner">
+                  <div class="mag-body">
+                    <p>Our Saturday Special Menu is where the fun happens. Think refreshing iced teas, comforting Bun
+                      Maska, sandwiches, cutlets, traditional Parsi delicacies and new creations we can&rsquo;t wait for
+                      you to try.</p>
+                    <p>You have plenty of choices, so we never take yours for granted. We care about quality, hygiene,
+                      consistency and fair prices, whether you order one sandwich or feed the whole family.</p>
+                    <p>Your feedback and blessings keep us going. Every familiar name that orders again, and every
+                      Saturday made a little better, means the world to us.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Section 5: Collapsible, Slides from Left -->
+            <article class="mag-card mag-reveal mag-dir-left">
+              <button type="button" class="mag-chapter-trigger" aria-expanded="false" onclick="toggleMagChapter(this)">
+                <div class="mag-chapter-top">
+                  <div class="mag-chapter-meta">
+                    <span class="mag-chapter-num">05</span>
+                    <span class="mag-eyebrow">What comes next</span>
+                  </div>
+                  <svg class="mag-chapter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+                <h3 class="mag-heading">Small steps, big vision</h3>
+                <p class="mag-trigger-teaser">Today Saturday boxes; tomorrow a walk-in restaurant.</p>
+              </button>
+              <div class="mag-card-panel">
+                <div class="mag-card-panel-inner">
+                  <div class="mag-body">
+                    <p>We&rsquo;re a young venture with big hopes. Today we&rsquo;re earning your trust, growing our
+                      community, cooking up exciting dishes and building a brand you can rely on.</p>
+                    <p>Tomorrow, we dream of a walk-in restaurant where you can pull up a chair, enjoy freshly prepared
+                      food and feel right at home. We&rsquo;ll get there with patience, hard work and a willingness to
+                      keep learning.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Section 6: Collapsible, Slides from Right -->
+            <article class="mag-card mag-reveal mag-dir-right">
+              <button type="button" class="mag-chapter-trigger" aria-expanded="false" onclick="toggleMagChapter(this)">
+                <div class="mag-chapter-top">
+                  <div class="mag-chapter-meta">
+                    <span class="mag-chapter-num">06</span>
+                    <span class="mag-eyebrow">How we cook</span>
+                  </div>
+                  <svg class="mag-chapter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+                <h3 class="mag-heading">What we believe</h3>
+                <p class="mag-trigger-teaser">Food that brings people together, made with warmth and thought.</p>
+              </button>
+              <div class="mag-card-panel">
+                <div class="mag-card-panel-inner">
+                  <div class="mag-body">
+                    <p>Food brings people together. It creates memories and makes ordinary days feel special. We want
+                      every Tealicious order to carry that warmth and thought.</p>
+                    <p>Thank you for being part of our beginning. New here? Come join the family. Hop into our WhatsApp
+                      community, explore this week&rsquo;s menu and let us make your Saturday delicious and
+                      stress-free.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Final Section: Bottom to Up -->
+            <section class="mag-finale-card mag-reveal mag-dir-up">
+              <div class="mag-eyebrow" style="margin-bottom: 8px;">Make this Saturday delicious</div>
+              <div class="mag-body">
+                <p>New to Tealicious? Join our WhatsApp community, see this week&rsquo;s menu and let us bring Saturday
+                  to you, stress-free.</p>
+              </div>
+              <p class="mag-motto">Tealicious: Good Tea, Good Food <span class="clean-amp">&amp;</span> Good Mood.</p>
+              <div class="mag-byline">With gratitude, Farha &amp; Neville Bharucha</div>
+              <div class="mag-actions">
+                <a href="https://wa.me/917738815546?text=Hi%20Tealicious!%20I%20would%20love%20to%20join%20your%20WhatsApp%20community%20for%20this%20week%27s%20menu."
+                  target="_blank" rel="noopener noreferrer" class="story-wa-cta">
+                  <span>Join WhatsApp community</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path
+                      d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                </a>
+                <button type="button" class="mag-secondary-cta" onclick="switchTab('menu')">
+                  See this week&rsquo;s menu
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scene 5: Progressive Delivery & Dispatch Checkout -->
+    <main id="page-checkout" class="app-page checkout-modal" data-modal="checkout">
+      <div class="max-w-xl mx-auto px-4">
+        <div class="cart-islands-wrapper">
+          <div class="cart-header-section checkout-header-bar">
+            <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
+              <button type="button" id="close-checkout" data-action="close-checkout" data-close="checkout"
+                onclick="handleCheckoutBack()" class="cart-header-back-btn checkout-header-back-btn checkout-close"
+                title="Back to Basket" aria-label="Back to Basket">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <h2 class="cart-header-title checkout-header-title">Delivery <span class="clean-amp">&amp;</span> Checkout
+              </h2>
+            </div>
+            <span id="saved-address-indicator" class="checkout-tag-pill checkout-saved-pill"
+              style="display: none;">&#10003; Saved</span>
+          </div>
+
+          <div class="checkout-progress" aria-label="Checkout progress">
+            <button type="button" id="co-progress-1" class="co-progress-step active" onclick="checkoutGoToStep(1)">
+              <span class="co-progress-num">01</span>
+              <span class="co-progress-label">Details</span>
+            </button>
+            <span class="co-progress-line" aria-hidden="true"></span>
+            <button type="button" id="co-progress-2" class="co-progress-step" onclick="checkoutGoToStep(2)">
+              <span class="co-progress-num">02</span>
+              <span class="co-progress-label">Slot <span class="clean-amp">&amp;</span> payment</span>
+            </button>
+          </div>
+
+          <div class="checkout-morph-stack">
+
+            <!-- Checkout Page 1: Details, Address & Notes -->
+            <div id="checkout-step-1" class="checkout-flow-step active">
+              <div class="checkout-flow-sections">
+
+            <!-- Card 1: Contact Details -->
+            <div id="checkout-card-contact" class="checkout-morph-card open">
+              <button type="button" class="checkout-morph-trigger" aria-expanded="true"
+                onclick="toggleCheckoutModule(this)">
+                <div class="checkout-morph-head-text">
+                  <span class="checkout-morph-title">Your details</span>
+                  <span class="checkout-section-sub">Name and WhatsApp number</span>
+                </div>
+                <div class="checkout-morph-status">
+                  <span id="badge-checkout-contact" class="checkout-tag-pill">Required</span>
+                  <svg class="checkout-morph-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+              <div class="checkout-morph-panel">
+                <div class="checkout-morph-panel-inner">
+                  <div class="checkout-morph-body">
+                    <div class="checkout-inner-panel">
+                      <div class="auth-input-group">
+                        <label class="auth-label" for="checkout-name">
+                          <span class="cart-bifurcate-label">Full name</span>
+                        </label>
+                        <input type="text" id="checkout-name" class="auth-input" placeholder="e.g. Rohan Sharma"
+                          value="" oninput="onCheckoutContactInput()" onblur="onCheckoutFieldAdvance('contact')"
+                          onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('checkout-phone')?.focus();}" />
+                      </div>
+                      <div class="auth-input-group">
+                        <label class="auth-label" for="checkout-phone">
+                          <span class="cart-bifurcate-label">WhatsApp number (10 digits)</span>
+                        </label>
+                        <input type="tel" id="checkout-phone" class="auth-input" inputmode="numeric" maxlength="10"
+                          pattern="[0-9]{10}" placeholder="e.g. 9820198201" value=""
+                          oninput="onCheckoutPhoneInput(this)" onblur="onCheckoutPhoneBlur()"
+                          onkeydown="if(event.key==='Enter'){event.preventDefault();advanceCheckoutStep('contact');}" />
+                        <span id="checkout-phone-error" class="auth-input-error">Enter a 10-digit mobile number</span>
+                      </div>
+                      <button type="button" id="btn-next-contact" class="checkout-step-next-btn"
+                        onclick="advanceCheckoutStep('contact')">
+                        <span>Continue to address</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Delivery Address -->
+            <div id="checkout-card-dest" class="checkout-morph-card">
+              <button type="button" class="checkout-morph-trigger" aria-expanded="false"
+                onclick="toggleCheckoutModule(this)">
+                <div class="checkout-morph-head-text">
+                  <span class="checkout-morph-title">Delivery address</span>
+                  <span class="checkout-section-sub">Society and flat number</span>
+                </div>
+                <div class="checkout-morph-status">
+                  <span id="badge-checkout-dest" class="checkout-tag-pill">Select Area</span>
+                  <svg class="checkout-morph-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+              <div class="checkout-morph-panel">
+                <div class="checkout-morph-panel-inner">
+                  <div class="checkout-morph-body">
+                    <div class="checkout-inner-panel">
+                      <div class="auth-input-group">
+                        <label class="auth-label" for="checkout-society" id="checkout-society-label">
+                          <span class="cart-bifurcate-label">Delivery society or drop zone</span>
+                        </label>
+                        <div class="society-select-wrap" id="society-select-wrap">
+                          <button type="button" id="society-select-trigger" class="society-select-trigger"
+                            aria-haspopup="listbox" aria-expanded="false" aria-labelledby="checkout-society-label"
+                            onclick="toggleSocietyDropdown(event)">
+                            <span id="society-select-value" class="society-trigger-text is-placeholder">Select your
+                              society...</span>
+                            <svg class="society-select-chevron" width="13" height="8" viewBox="0 0 12 8" fill="none"
+                              aria-hidden="true">
+                              <path d="M1.5 1.75L6 6.25L10.5 1.75" stroke="#1A3E12" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                          </button>
+                          <select id="checkout-society" class="society-native-proxy" tabindex="-1"
+                            onchange="syncSocietyDropdownUI(); calculateFinalTotal(); persistCurrentAddress(); maybeAutoAdvanceDest();">
+                            <option value="" disabled selected>Select your society...</option>
+                          </select>
+                          <div id="society-select-panel" class="society-dropdown-panel" role="listbox"
+                            aria-hidden="true">
+                            <div class="society-dropdown-inner">
+                              <div id="society-select-options" class="society-dropdown-options"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div id="other-address-box" class="other-address-box">
+                        <div class="auth-input-group">
+                          <label class="auth-label" for="checkout-other-area">
+                            <span class="cart-bifurcate-label">Street, road &amp; locality</span>
+                          </label>
+                          <input type="text" id="checkout-other-area" class="auth-input"
+                            placeholder="e.g. 14th Road, near Union Park, Khar West" value=""
+                            oninput="persistCurrentAddress(); calculateFinalTotal();"
+                            onblur="onCheckoutFieldAdvance('dest')" />
+                        </div>
+                        <div class="auth-input-group">
+                          <label class="auth-label" for="checkout-other-landmark">
+                            <span class="cart-bifurcate-label">Nearest landmark or pin code</span>
+                          </label>
+                          <input type="text" id="checkout-other-landmark" class="auth-input"
+                            placeholder="e.g. Opposite Nature's Basket, 400052" value=""
+                            oninput="persistCurrentAddress(); calculateFinalTotal();"
+                            onblur="onCheckoutFieldAdvance('dest')" />
+                        </div>
+                      </div>
+
+                      <div class="auth-input-group">
+                        <label class="auth-label" for="checkout-address">
+                          <span id="checkout-address-label-text" class="cart-bifurcate-label">Flat number and building
+                            name</span>
+                        </label>
+                        <input type="text" id="checkout-address" class="auth-input" placeholder="e.g. Flat 402, Tower B"
+                          value="" oninput="persistCurrentAddress(); calculateFinalTotal();"
+                          onblur="onCheckoutFieldAdvance('dest')"
+                          onkeydown="if(event.key==='Enter'){event.preventDefault();advanceCheckoutStep('dest');}" />
+                      </div>
+
+                      <div id="save-address-line" class="compact-check-line" onclick="toggleSaveAddressCheck(event)">
+                        <div class="custom-check-box checked" id="save-address-custom-box">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                          </svg>
+                        </div>
+                        <input type="checkbox" id="save-address-checkbox" checked style="display: none;"
+                          onchange="updateSaveAddressBoxUI()" />
+                        <span class="compact-check-label">Remember this address for next Saturday</span>
+                      </div>
+
+                      <button type="button" id="btn-next-dest" class="checkout-step-next-btn"
+                        onclick="advanceCheckoutStep('dest')">
+                        <span>Continue to time slot</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Delivery Notes -->
+            <div id="checkout-card-instructions" class="checkout-morph-card">
+              <button type="button" class="checkout-morph-trigger" aria-expanded="true"
+                onclick="toggleCheckoutModule(this)">
+                <div class="checkout-morph-head-text">
+                  <span class="checkout-morph-title">Delivery notes</span>
+                  <span class="checkout-section-sub">Gate code or drop instructions</span>
+                </div>
+                <div class="checkout-morph-status">
+                  <span id="badge-checkout-instructions" class="checkout-tag-pill">Optional</span>
+                  <svg class="checkout-morph-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+              <div class="checkout-morph-panel">
+                <div class="checkout-morph-panel-inner">
+                  <div class="checkout-morph-body">
+                    <div class="checkout-inner-panel">
+                      <div class="auth-input-group">
+                        <label class="auth-label" for="checkout-instructions">
+                          <span class="cart-bifurcate-label">Instructions</span>
+                        </label>
+                        <div class="checkout-note-chips">
+                          <button type="button" class="checkout-note-chip"
+                            onclick="toggleInstructionPreset(this, 'Ring bell once')">Ring bell once</button>
+                          <button type="button" class="checkout-note-chip"
+                            onclick="toggleInstructionPreset(this, 'Leave with security')">Leave with security</button>
+                          <button type="button" class="checkout-note-chip"
+                            onclick="toggleInstructionPreset(this, 'Call on arrival')">Call on arrival</button>
+                        </div>
+                        <textarea id="checkout-instructions" class="auth-input checkout-textarea" rows="3"
+                          placeholder="e.g. Gate entry code, flat landmark, or extra hot prep notes"
+                          oninput="syncInstructionChips(); persistCurrentAddress();"></textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="btn-continue-checkout" class="checkout-continue-btn"
+              aria-label="Continue to delivery slot and payment" onclick="checkoutGoToStep(2)">
+              <span>Continue to slot &amp; payment</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+
+              </div>
+            </div>
+
+            <!-- Checkout Page 2: Slot, Payment & Receipt -->
+            <div id="checkout-step-2" class="checkout-flow-step">
+              <div class="checkout-flow-sections">
+
+            <!-- Card 4: Saturday Delivery Slot (Separate Pills, Never Cached) -->
+            <div id="checkout-card-slot" class="checkout-morph-card">
+              <button type="button" class="checkout-morph-trigger" aria-expanded="false"
+                onclick="toggleCheckoutModule(this)">
+                <div class="checkout-morph-head-text">
+                  <span class="checkout-morph-title">Saturday delivery slot</span>
+                  <span class="checkout-section-sub">Morning drop or afternoon tea</span>
+                </div>
+                <div class="checkout-morph-status">
+                  <span id="badge-checkout-slot" class="checkout-tag-pill">Select 1</span>
+                  <svg class="checkout-morph-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+              <div class="checkout-morph-panel">
+                <div class="checkout-morph-panel-inner">
+                  <div class="checkout-morph-body">
+                    <div class="slot-segmented-pill">
+                      <button type="button" id="slot-morning" class="slot-pill-btn"
+                        onclick="selectSlot('morning', true)">
+                        <div class="slot-pill-content">
+                          <span class="slot-pill-dot"></span>
+                          <span class="slot-pill-title">Morning Brew</span>
+                        </div>
+                        <div class="slot-pill-time">8:00 AM - 11:00 AM</div>
+                      </button>
+                      <button type="button" id="slot-afternoon" class="slot-pill-btn"
+                        onclick="selectSlot('afternoon', true)">
+                        <div class="slot-pill-content">
+                          <span class="slot-pill-dot"></span>
+                          <span class="slot-pill-title">Afternoon Teatime</span>
+                        </div>
+                        <div class="slot-pill-time">3:00 PM - 5:00 PM</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Payment Method (Clean Separate Pills Only, No Extra UTR Box) -->
+            <div id="checkout-card-payment" class="checkout-morph-card">
+              <button type="button" class="checkout-morph-trigger" aria-expanded="false"
+                onclick="toggleCheckoutModule(this)">
+                <div class="checkout-morph-head-text">
+                  <span class="checkout-morph-title">Payment method</span>
+                  <span class="checkout-section-sub">UPI now or cash at the door</span>
+                </div>
+                <div class="checkout-morph-status">
+                  <span id="badge-checkout-payment" class="checkout-tag-pill">Select 1</span>
+                  <svg class="checkout-morph-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </div>
+              </button>
+              <div class="checkout-morph-panel">
+                <div class="checkout-morph-panel-inner">
+                  <div class="checkout-morph-body">
+                    <div class="slot-segmented-pill">
+                      <button type="button" id="pay-opt-upi" class="slot-pill-btn"
+                        onclick="selectPaymentMethod('upi', true)">
+                        <div class="slot-pill-content">
+                          <span class="slot-pill-dot"></span>
+                          <span class="slot-pill-title">Pay via UPI</span>
+                        </div>
+                        <div class="slot-pill-time">GPay, PhonePe, or Paytm</div>
+                      </button>
+                      <button type="button" id="pay-opt-cod" class="slot-pill-btn"
+                        onclick="selectPaymentMethod('cod', true)">
+                        <div class="slot-pill-content">
+                          <span class="slot-pill-dot"></span>
+                          <span class="slot-pill-title">Cash on Delivery</span>
+                        </div>
+                        <div class="slot-pill-time">Pay at doorstep</div>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Perforated Paper Receipt & Order CTA Dock -->
+          <div class="cart-island-dock checkout-summary-dock">
+            <div class="boutique-receipt-card checkout-receipt-in-dock">
+              <div class="receipt-header">
+                <div class="receipt-header-brand">
+                  <span class="receipt-monogram"></span>
+                  <span class="receipt-brand-title">TEALICIOUS</span>
+                </div>
+                <span class="receipt-order-tag" id="receipt-slot-indicator">SELECT DELIVERY SLOT</span>
+              </div>
+
+              <div id="checkout-receipt-items" class="receipt-items-list"></div>
+
+              <div class="receipt-perforated-divider">
+                <div class="receipt-notch-left"></div>
+                <div class="receipt-perforated-line"></div>
+                <div class="receipt-notch-right"></div>
+              </div>
+
+              <div class="receipt-math-section">
+                <div class="receipt-math-row">
+                  <span>Items subtotal</span>
+                  <span id="checkout-subtotal" class="receipt-math-val">₹0</span>
+                </div>
+                <div class="receipt-math-row">
+                  <span id="checkout-dispatch-label">Saturday society delivery</span>
+                  <span id="checkout-delivery-fee" class="receipt-math-val">₹0</span>
+                </div>
+                <div class="receipt-total-row">
+                  <div class="receipt-total-label-wrap">
+                    <span class="receipt-total-title">Total amount</span>
+                    <span class="receipt-total-sub">Packing and taxes included</span>
+                  </div>
+                  <span id="checkout-final-total" class="receipt-grand-total">₹0</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" id="btn-place-order"
+              class="cart-island-cta-btn checkout-place-btn hold-confirm-btn w-full opacity-50 pointer-events-none"
+              disabled oncontextmenu="return false;" aria-label="Pick a delivery slot to continue">
+              <span class="hold-btn-layer">Pick a delivery slot to continue</span>
+            </button>
+          </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Scene 6B: Order Confirmation -->
+    <main id="page-success" class="app-page">
+      <div class="max-w-xl mx-auto px-4">
+        <div class="glass-card-page success-card text-center">
+          <h2 class="boutique-screen-title" style="margin-bottom: 10px;">We&rsquo;ve got your order</h2>
+
+          <p id="success-whatsapp-note" class="success-note">
+            One last step &mdash; send this message on WhatsApp so we can confirm your order from Tealicious.
+          </p>
+
+          <!-- Framed WhatsApp Message Preview Dialogue Box -->
+          <div id="success-message-box" class="success-dialogue-box">
+            <div class="success-dialogue-kicker">Message for Tealicious</div>
+            <pre id="success-message-text" class="success-dialogue-pre">Preparing order message...</pre>
+          </div>
+
+          <div class="success-actions">
+            <a id="btn-success-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+              onclick="handleWhatsAppConfirmSent()" class="cart-island-cta-btn w-full"
+              style="display: none; text-decoration: none;">
+              <span>Send &amp; confirm on WhatsApp</span>
+            </a>
+            <button type="button" id="btn-success-done" class="hero-cta-btn w-full"
+              style="display: none; min-height: 48px;" onclick="resetToMenu()">
+              <span>Done</span>
+            </button>
+            <a id="btn-success-whatsapp-retry" href="#" target="_blank" rel="noopener noreferrer"
+              class="success-retry-link" style="display: none;">
+              Open WhatsApp again
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Full-Screen Order Creating Loading Overlay -->
+    <div id="order-placing-overlay" class="order-placing-overlay" role="status" aria-live="polite" aria-hidden="true">
+      <div class="order-placing-card">
+        <div class="order-placing-spinner-wrap" aria-hidden="true">
+          <div class="order-placing-ring"></div>
+          <img src="./assets/logo_v3.png" alt="" class="order-placing-emblem" width="34" height="34" />
+        </div>
+        <div>
+          <h3 class="order-placing-title">Creating your order&hellip;</h3>
+          <p class="order-placing-sub">Confirming items &amp; generating your Order ID</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SVG Gooey Filter Definition for Bottom Nav -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+      <defs>
+        <filter id="gooey-nav-filter">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="11" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10" result="goo" />
+          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- GooeyNav Floating Bottom Island Dock (Dark Framed Liquid Pill + 15-Particle Burst) -->
+    <nav class="glass-bottom-nav" id="dynamic-island-dock" aria-label="Primary Navigation">
+      <div class="nav-goo-layer" id="nav-goo-layer" aria-hidden="true">
+        <div class="nav-hover-blob" id="nav-hover-blob"></div>
+        <div class="nav-slider-pill" id="nav-slider-pill"></div>
+        <div class="nav-particles-layer" id="nav-particles-layer"></div>
+      </div>
+
+      <button type="button" class="nav-item active" id="nav-menu" onclick="switchTab('menu')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="2" />
+          <rect x="14" y="3" width="7" height="7" rx="2" />
+          <rect x="14" y="14" width="7" height="7" rx="2" />
+          <rect x="3" y="14" width="7" height="7" rx="2" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <button type="button" class="nav-item cart-toggle" id="nav-cart" data-action="cart" data-open="cart"
+        onclick="switchTab('cart')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 11V7a4 4 0 0 0-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <div class="nav-cart-badge" id="nav-qty" aria-hidden="true"></div>
+        <span>Cart</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav-about" onclick="switchTab('about')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span>About Us</span>
+      </button>
+    </nav>
+
+    <div id="tealicious-toast" class="tealicious-toast" aria-live="polite"></div>
+  </div>
+
+  <!-- Customizer Sheet Overlay (root stacking context above header & dock) -->
+  <div id="item-customize-sheet" class="customize-sheet-backdrop customizer-sheet" data-sheet="customizer"
+    onclick="handleCustomizeBackdropClick(event)">
+    <div class="customize-sheet-container" onclick="event.stopPropagation()">
+      <button type="button" class="customizer-close-btn" onclick="closeCustomizeSheet()"
+        aria-label="Close customizer">&#10005;</button>
+      <div class="customizer-header-section">
+        <div class="customize-sheet-handle"></div>
+        <div class="customizer-hero-meta">
+          <h2 id="custom-sheet-name" class="customizer-title">Cutting Chai</h2>
+          <div id="custom-sheet-baseprice" class="customizer-baseprice">Base: ₹45</div>
+        </div>
+        <div class="customizer-hero-image-wrap">
+          <img id="custom-sheet-image" class="customizer-hero-image" src="./assets/saffron_chai_1789566212835.jpg"
+            alt="Dish">
+        </div>
+      </div>
+
+      <div class="customizer-options-list" id="custom-sheet-body"></div>
+
+      <div class="customizer-footer">
+        <div class="stepper">
+          <button type="button" class="step-btn" onclick="adjustCustomQty(-1)"
+            aria-label="Decrease quantity">&minus;</button>
+          <span class="step-val" id="custom-sheet-qty">1</span>
+          <button type="button" class="step-btn" onclick="adjustCustomQty(1)" aria-label="Increase quantity">+</button>
+        </div>
+
+        <button type="button" id="btn-customizer-add" class="customizer-submit-btn" onclick="addCustomizedItemToCart()">
+          <span>Add to order</span>
+          <span id="custom-sheet-total-btn" class="customizer-price-pill">₹45</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+    /* Optional: route orders to your Supabase Edge Function once deployed.
+       window.TEALICIOUS_ORDER_API_URL = 'https://YOUR-PROJECT-REF.supabase.co/functions/v1/process-order'; */
+  </script>
+  <script src="./app.js" defer></script>
+</body>
+
+</html>
